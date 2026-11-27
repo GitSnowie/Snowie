@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC Clone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login">
+  <div class="card">
+    <h1>DC Clone</h1>
+    <p>Pick a name and a server code. Anyone with the same code joins the same server.</p>
+    <input id="name" placeholder="Your name" maxlength="24">
+    <input id="code" placeholder="Server code (e.g. my-friends)" maxlength="32">
+    <button id="joinBtn">Join</button>
+    <div id="status"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="head" id="serverName"></div>
+    <div class="section">Text channels <button class="plus" data-kind="text">+</button></div>
+    <div id="textList"></div>
+    <div class="section">Voice rooms <button class="plus" data-kind="voice">+</button></div>
+    <div id="voiceList"></div>
+    <div id="voiceBar" class="hidden">
+      <div><b>Voice connected</b><br><span id="voiceRoom"></span></div>
+      <div>
+        <button id="muteBtn">🎤</button>
+        <button id="leaveBtn">📴</button>
+      </div>
+    </div>
+    <div class="me" id="meBar"></div>
+  </aside>
+  <main>
+    <div class="head" id="chanName"></div>
+    <div id="messages"></div>
+    <form id="form"><input id="input" placeholder="Message" autocomplete="off"></form>
+  </main>
+  <aside id="users">
+    <div class="head">Online</div>
+    <div id="userList"></div>
+  </aside>
+</div>
+
+<div id="incoming" class="hidden">
+  <div class="card">
+    <h2 id="incomingName"></h2>
+    <p>is calling you…</p>
+    <button id="acceptBtn">Accept</button>
+    <button id="declineBtn" class="red">Decline</button>
+  </div>
+</div>
+<div id="audios"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
